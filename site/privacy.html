@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Moneta — Privacy Policy</title>
-<meta name="description" content="How Moneta handles your data: local-first storage, on-demand AI processing, iCloud / Google Drive sync, permissions and your rights.">
+<meta name="description" content="How Moneta handles your data: local-first ledger, the optional Monetia AI account (Sign in with Apple / Google), AI requests through our gateway, in-app purchases, server location, permissions and your rights.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.monetia.net/privacy"><link rel="alternate" hreflang="en" href="https://www.monetia.net/privacy"><link rel="alternate" hreflang="zh-Hans" href="https://www.monetia.net/zh/privacy">
 <style>
@@ -37,54 +37,83 @@ a{color:var(--gold-l)}
 </div>
 <div class="wrap">
 <h1><em>Moneta</em> Privacy Policy</h1>
-<div class="date">Effective date: November 27, 2026</div>
+<div class="date">Effective date: December 11, 2026</div>
 <h2>1. General</h2>
-<p>Moneta (the "App") is developed by an independent developer ("we", "us"). Our core principle is <b>local-first</b>: your ledger data is stored on your device by default, and we do not operate any backend server that holds your records.</p>
+<p>Moneta (the "App") is developed by an independent developer ("we", "us"). Our core principle is <b>local-first</b>: your ledger data is stored on your device by default and synced only through your own iCloud or Google Drive account. The only server-side component we operate is the <b>Monetia AI gateway</b> (sign-in, AI request forwarding, in-app purchase verification), which is used only if you decide to use the built-in AI. It stores account identifiers, device information, usage counters and purchase records — <b>never your ledger</b>.</p>
 
-<h2>2. What we collect</h2>
+<h2>2. Account</h2>
 <ul>
-<li><b>Ledger data (stored locally)</b>: transaction amounts, categories, notes, merchants and receipt images are all kept in the app's on-device database (Room on Android, SwiftData on iOS) and, if you turn on sync, synced privately through your own cloud account — iCloud on iOS, your own Google Drive (hidden app-data folder) on Android — to your other devices. This data is never sent to us.</li>
-<li><b>AI processing (on demand, transmitted only when used)</b>: only when you use voice booking, receipt recognition or the AI assistant is the relevant text, audio or image sent to the AI provider you have configured (by default Firebase AI Logic / Google, or any OpenAI-compatible provider you enter yourself). We attach no account identifier to such requests and cannot link the content to you. <b>Before you first use an AI feature, the App discloses this data flow in an in-app dialog and asks for your consent; if you decline, AI features stay unavailable while everything else keeps working. You can change this at any time under Settings → AI provider.</b></li>
-<li><b>On-device processing</b>: receipt text is recognised on the device (Apple Vision on iOS, ML Kit on Android) before anything is sent to the AI; speech is transcribed on the device first where available.</li>
-<li><b>What we do not collect</b>: no account registration, no advertising identifier (IDFA / GAID), no third-party tracking SDKs, no behavioural analytics.</li>
+<li><b>When you need an account</b>: only to use the built-in AI ("Monetia AI"). Bookkeeping, reports, CSV import / export and iCloud / Google Drive sync never require an account or login. If you connect your own OpenAI-compatible endpoint (Settings → AI provider), requests go straight to that provider and no account is needed either.</li>
+<li><b>How you sign in</b>: on iPhone, iPad and Mac with <b>Sign in with Apple</b> — the App requests only your Apple user identifier, not your name or email address. On Android with <b>Google sign-in</b> (ID token) or, on devices without Google services, with an <b>email verification code</b>. These sign-in requests, and the session and purchase checks that follow, go to the account server of our gateway (auth.ggcode.dev).</li>
+<li><b>What the account stores</b>: your Apple user identifier, Google user identifier or email address (whichever you used to sign in); a device id, device name and model for each signed-in device (at most 3 devices per account; you can remove devices in the App under Settings → Account); your login session (valid for 30 days, renewable); token usage counters for your AI quota; and your purchase and subscription records.</li>
+<li><b>Ledger data</b>: transaction amounts, categories, notes, merchants and receipt images stay in the app's on-device database (Room on Android, SwiftData on iOS) and, if you turn on sync, in your own cloud account — iCloud on iOS, your own Google Drive (hidden app-data folder) on Android. <b>Your ledger is never sent to our servers</b>; only when you use the built-in AI may relevant excerpts of it be included in an AI request (see Section 3).</li>
+<li><b>What we do not collect</b>: no advertising identifier (IDFA / GAID), no third-party tracking SDKs, no behavioural analytics, no access to your contacts or location.</li>
 </ul>
 
-<h2>3. Storage and security</h2>
+<h2>3. AI requests</h2>
+<ul>
+<li><b>Where requests go</b>: when you use Monetia AI, your request is sent to our gateway (llm.ggcode.dev), which forwards it to the model providers configured on the gateway — currently DeepSeek (deepseek-flash) by default, and a Zhipu GLM vision model for requests that include an image. Providers may change with the gateway configuration (for example DeepSeek or Zhipu); we will update this policy when they do. Requests are tied to your account and counted against your quota. Model providers process the request content under their own privacy policies.</li>
+<li><b>What a request may contain</b>: the text you type or dictate, OCR text from receipt photos and — when you use the AI assistant — excerpts of the ledger entries that are relevant to your question (the results of the tool calls the assistant makes to read or change your records).</li>
+<li><b>What stays on the device</b>: your ledger itself; receipt photos, which are OCR-recognised on the device (Apple Vision on iOS, ML Kit on Android) — by default only the recognised text is sent; voice recordings, which are transcribed on the device — <b>the audio is never sent</b>. <b>Exception</b>: if you explicitly turn on "Let the model see images" in Settings › AI Provider (iOS, off by default), a compressed copy of the image is sent with the AI request.</li>
+<li><b>Your own provider (BYOK)</b>: if you configure an OpenAI-compatible endpoint yourself, requests go directly to that provider, do not pass through our gateway and require no account.</li>
+<li><b>Consent</b>: before you first use an AI feature, the App explains this data flow in an in-app dialog and asks for your consent; if you decline, AI features stay unavailable while everything else keeps working. You can change this at any time under Settings → AI provider.</li>
+</ul>
+
+<h2>4. In-app purchases and subscriptions</h2>
+<ul>
+<li>Payments are processed by Apple's App Store or Google Play; we never see your card details. After a purchase the App submits the purchase receipt to our gateway for verification, which credits your account: a subscription grants an AI quota for each billing period; a token top-up adds a one-time token balance.</li>
+<li>For Apple purchases, Apple's App Store Server Notifications (renewals, refunds, expiry) are sent to our gateway so that your entitlement stays in sync.</li>
+<li>Subscriptions renew automatically and can be cancelled at any time in the App Store or Google Play. Purchase records are kept for as long as required for store settlement and legal obligations.</li>
+</ul>
+
+<h2>5. Storage and security</h2>
 <ul>
 <li>Ledger data is stored with iOS Data Protection, respectively the Android app sandbox with secrets kept in the Android Keystore; iCloud sync uses Apple's end-to-end encrypted transport, Google Drive sync uses Google's encrypted transport and stays within your own Google account.</li>
 <li>Receipt images are stored on the device only and can be deleted at any time when editing a record.</li>
+<li>Account data (identifiers, devices, sessions, usage counters, purchases) is stored on the Monetia AI gateway, which we operate ourselves on our own server (not on a shared consumer cloud). Traffic between the App and the gateway is carried through an encrypted Cloudflare Tunnel; sessions and API keys are transmitted only over HTTPS.</li>
 </ul>
 
-<h2>4. Third-party services</h2>
+<h2>6. Third-party services</h2>
 <ul>
-<li><b>Firebase AI Logic / Google Gemini</b>: processes the AI requests you initiate. Subject to the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
-<li><b>Firebase App Check (Android)</b>: attests the app to Google (Play Integrity on release builds, a debug provider on development builds) before AI requests; it sends device integrity signals to Google but no ledger content.</li>
-<li><b>Google Drive / Google Play services (Android)</b>: used only if you enable sync or use speech recognition; the data stays within your own Google account and follows the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
+<li><b>Monetia AI gateway (operated by us)</b>: handles sign-in, AI request forwarding, quota accounting and purchase verification. Covered by this policy.</li>
+<li><b>Cloudflare (transport only)</b>: carries traffic between the App and our gateway through an encrypted Cloudflare Tunnel; TLS to the gateway terminates at Cloudflare's edge. Subject to the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>.</li>
+<li><b>ExchangeRate-API</b> (public exchange-rate feed): to keep the built-in exchange rates current, the iPhone, iPad and Mac app downloads a public USD reference table from <code>open.er-api.com</code> — about once a day, or when you choose "Update Now" under Settings. The request is a plain HTTPS GET for that table: no account, no device identifier and nothing from your ledger is sent or attached; as with any web request the provider sees the IP address it comes from. The table is cached on the device; offline the App keeps using the last downloaded or the built-in rates. Operated by AYR Tech (Pty) Ltd, South Africa; subject to the provider's <a href="https://www.exchangerate-api.com/terms" rel="noopener">terms and privacy policy</a>.</li>
+<li><b>Model providers</b> configured on the gateway, for example <b>DeepSeek</b> (<a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" rel="noopener">privacy policy</a>) and <b>Zhipu GLM</b> (<a href="https://docs.bigmodel.cn/cn/terms/privacy-policy" rel="noopener">privacy policy</a>, Chinese): process the AI requests you initiate (prompt content, OCR text and any images you explicitly allow). Subject to the respective provider's privacy policy.</li>
+<li><b>Apple — Sign in with Apple</b> (iPhone, iPad, Mac): authenticates you; the App receives only your Apple user identifier. Subject to the <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a>.</li>
+<li><b>Google</b>: Google sign-in on Android (we receive your Google user identifier), Google Drive / Google Play services if you enable sync or use speech recognition on Android, and Google Play for purchases. Subject to the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
 <li><b>OpenAI-compatible providers you configure yourself</b> (for example DeepSeek, OpenRouter or Ollama): chosen and configured by you; their data handling follows the respective provider's policies.</li>
 <li><b>Apple iCloud</b>: used only if you enable sync on iOS; the data stays within your own iCloud account.</li>
 </ul>
 
-<h2>5. Permissions</h2>
+<h2>7. Permissions</h2>
 <ul>
-<li><b>Microphone / Speech Recognition</b>: records only while you hold the record button. On-device transcription is tried first; audio is sent to the AI only if transcription fails.</li>
+<li><b>Microphone / Speech Recognition</b>: records only while you hold the record button. Transcription happens on the device; only the transcribed text is sent to the AI.</li>
 <li><b>Camera / Photos</b>: only for taking or picking receipt images.</li>
-<li><b>Notifications</b>: only for the 80% / 100% budget alerts.</li>
+<li><b>Notifications</b>: only for the 80% / 100% budget alerts and — if you switch them on — the bookkeeping reminder you choose (daily or weekly, at a time you set). Scheduled on the device; nothing is sent anywhere.</li>
+<li><b>Face ID / Touch ID</b> (iPhone, iPad, Mac): only to unlock the App when you switch on the app lock under Settings. The App is told only whether the check succeeded or fell back to the device passcode; it never sees biometric data.</li>
 </ul>
 
-<h2>6. Your rights</h2>
+<h2>8. Your rights</h2>
 <ul>
 <li><b>Export</b>: Settings → Data → Export CSV takes all of your data with you at any time.</li>
-<li><b>Deletion</b>: deleting the App deletes all data on the device; after uninstall we retain nothing, because we never collected it.</li>
-<li><b>AI off</b>: if you do not use AI features, no data ever leaves the device.</li>
+<li><b>Delete your account</b>: Settings → Account → Delete account removes your account directly in the App — no support request needed. The account, its device bindings, sessions, usage records and the purchase records linked to it are deleted from our servers, except for the minimal transaction records we must keep for legal, tax and store-settlement purposes. Your ledger stays on the device.</li>
+<li><b>Sign out / remove devices</b>: you can sign out or unbind devices at any time under Settings → Account. Deleting the App removes all data on the device; after uninstall we retain nothing about your ledger, because we never had it.</li>
+<li><b>AI off</b>: if you do not use the built-in AI, no ledger data ever leaves the device and no account is created. The only request the App makes on its own then is the exchange-rate download described in Section 6, which carries no ledger data.</li>
+<li><b>Contact</b>: to exercise any other right, write to <a href="mailto:monetia@monetia.net">monetia@monetia.net</a>.</li>
 </ul>
 
-<h2>7. Children's privacy</h2>
+<h2>9. Children's privacy</h2>
 <p>The App is not directed at children under 13, and we do not knowingly collect information from children.</p>
 
-<h2>8. Changes to this policy</h2>
+<h2>10. Changes to this policy</h2>
 <p>If we make material changes, we will announce them in the App and update this page.</p>
+<p><b>Change log</b></p>
+<ul>
+<li><b>December 11, 2026</b> — iPhone, iPad and Mac: the App now refreshes its built-in exchange rates about once a day from a public rate feed run by a third party — a request without account or ledger data (new entry in Section 6). The permissions section now also lists the optional Face ID / Touch ID app lock and the optional bookkeeping reminders.</li>
+<li><b>December 8, 2026</b> — Version 1.1.0: the built-in AI moved from Firebase AI Logic (Google Gemini) to the Monetia AI gateway with an optional account (Sign in with Apple / Google sign-in / email code), subscriptions and token top-ups. Added sections on the account, AI request flow, purchases, server hosting and in-app account deletion. Firebase AI Logic and Firebase App Check are no longer used.</li>
+</ul>
 
-<h2>9. Contact</h2>
+<h2>11. Contact</h2>
 <p>Privacy questions: <a href="mailto:monetia@monetia.net">monetia@monetia.net</a></p>
 </div>
 <footer>© 2026 Moneta · <a href="/">Home</a> · <a href="/support">Support</a></footer>
